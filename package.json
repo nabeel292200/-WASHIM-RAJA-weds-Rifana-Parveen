@@ -1,0 +1,10 @@
+{
+  "name": "rifana-washim-wedding-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital Nikkah invitation: A. Rifana Parveen & M. Ahamed Washim Raja",
+  "scripts": {
+    "dev": "node serve.js",
+    "start": "node serve.js"
+  }
+}

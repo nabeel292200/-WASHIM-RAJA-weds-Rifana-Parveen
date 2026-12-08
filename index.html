@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4a0f1c">
+  <title>Wedding Invitation</title>
+  <meta name="description" content="You are warmly invited to our wedding celebration.">
+  <!-- WhatsApp / social preview. After hosting, make og:image an ABSOLUTE url, e.g. https://your-site.com/assets/img/og-cover.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wedding Invitation">
+  <meta property="og:description" content="You are warmly invited to our wedding celebration.">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%237a1a2e' d='M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/img/opening.webp" as="image">
+  <link rel="preload" href="assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <main class="deck" id="deck">
+
+    <!-- 1 · OPENING — lamp & candles -->
+    <section class="scene scene--opening" id="opening" style="--ar:327/583" aria-label="Opening">
+      <div class="stage">
+        <div class="lamp-glow" aria-hidden="true"></div>
+        <div class="candle-glow" aria-hidden="true"></div>
+        <div class="lights-off" aria-hidden="true"></div>
+
+        <div class="opening-gate" id="gate">
+          <p class="eyebrow eyebrow--light">You are cordially invited</p>
+          <button class="seal" id="openBtn" type="button">
+            <span class="seal__ring" aria-hidden="true"></span>
+            <span class="seal__text">Open<br>Invitation</span>
+          </button>
+          <p class="tap-hint">Tap to open &amp; play music</p>
+        </div>
+
+        <div class="opening-names" id="heroNames">
+          <p class="eyebrow eyebrow--light anim" style="--d:.2s" data-c="heroEyebrow"></p>
+          <h1 class="names">
+            <span class="script script--gold anim anim--write" style="--d:.6s" data-c="first.name"></span>
+            <span class="amp anim" style="--d:1.2s" data-c="connector"></span>
+            <span class="script script--gold anim anim--write" style="--d:1.5s" data-c="second.name"></span>
+          </h1>
+          <div class="divider divider--gold anim" style="--d:2s" aria-hidden="true"><i></i></div>
+          <p class="hero-date anim" style="--d:2.2s" data-c="dateLong"></p>
+          <a href="#invite" class="scroll-hint anim" style="--d:2.8s" aria-label="Scroll to invitation"><span></span>Scroll</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · BISMILLAH ARCH — invitation -->
+    <section class="scene scene--arch" id="invite" style="--ar:327/576" aria-label="Invitation">
+      <div class="stage">
+        <div class="zone zone--invite">
+          <p class="small-caps rv" style="--d:.1s">In the name of Allah,<br>the Most Gracious, the Most Merciful</p>
+          <p class="body-text rv" style="--d:.35s" data-c="blessingLine"></p>
+          <p class="script script--gold script--lg rv rv--write" style="--d:.7s" data-c="first.name"></p>
+          <p class="weds rv" style="--d:1s">weds</p>
+          <p class="script script--gold script--lg rv rv--write" style="--d:1.2s" data-c="second.name"></p>
+          <div class="divider divider--gold rv" style="--d:1.5s" aria-hidden="true"><i></i></div>
+          <p class="body-text body-text--sm rv" style="--d:1.7s" data-c="inviteNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · CREAM BISMILLAH — families -->
+    <section class="scene scene--cream" id="family" style="--ar:337/583" aria-label="Families">
+      <div class="stage">
+        <div class="zone zone--family">
+          <p class="quote rv" style="--d:.1s" data-c="quote.text"></p>
+          <p class="quote-src rv" style="--d:.3s" data-c="quote.source"></p>
+          <div class="divider divider--wine rv" style="--d:.45s" aria-hidden="true"><i></i></div>
+          <p class="body-text body-text--wine rv" style="--d:.6s" data-c="invitationLine"></p>
+          <p class="script script--wine rv rv--write" style="--d:.9s" data-c="first.name"></p>
+          <p class="family-parents rv" style="--d:1.1s" data-c="first.relation"></p>
+          <p class="weds weds--wine rv" style="--d:1.2s" data-c="connector"></p>
+          <p class="script script--wine rv rv--write" style="--d:1.3s" data-c="second.name"></p>
+          <p class="family-parents rv" style="--d:1.5s" data-c="second.relation"></p>
+          <p class="host-line rv" style="--d:1.7s" data-c="hostLine"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · CALENDAR + COUNTDOWN -->
+    <section class="scene scene--calendar" id="date" style="--ar:325/576" aria-label="Save the date">
+      <div class="stage">
+        <div class="zone zone--calendar">
+          <h2 class="cal-title rv" style="--d:.1s"><span data-c="monthName"></span><svg class="cal-title__heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5S2 14.3 2 7.4A5 5 0 0 1 12 5a5 5 0 0 1 10 2.4c0 6.9-10 13.1-10 13.1z"/></svg><span class="cal-title__year" data-c="year"></span></h2>
+          <div class="cal rv" style="--d:.3s" id="calendar" role="grid" aria-label="Wedding month calendar"></div>
+          <div class="countdown rv" style="--d:.6s" id="countdown" aria-live="polite">
+            <div class="cd"><b id="cdD">00</b><span>Days</span></div>
+            <div class="cd"><b id="cdH">00</b><span>Hours</span></div>
+            <div class="cd"><b id="cdM">00</b><span>Mins</span></div>
+            <div class="cd"><b id="cdS">00</b><span>Secs</span></div>
+          </div>
+          <p class="countdown-done" id="countdownDone" hidden></p>
+          <button class="btn btn--gold rv" style="--d:.8s" type="button" id="addCalBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+            Add to Calendar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · EVENTS & VENUE -->
+    <section class="scene scene--cream" id="events" style="--ar:330/579" aria-label="Events and venue">
+      <div class="stage">
+        <div class="zone zone--events">
+          <h2 class="script script--wine script--title rv rv--write" style="--d:.1s">Celebrations</h2>
+          <div class="events" id="eventList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · COUPLE — RSVP -->
+    <section class="scene scene--cream" id="rsvp" style="--ar:328/585" aria-label="RSVP">
+      <div class="stage">
+        <div class="zone zone--rsvp">
+          <h2 class="script script--blush script--title rv rv--write" style="--d:.1s">Will you join us?</h2>
+          <p class="body-text body-text--wine body-text--sm rv" style="--d:.3s">Kindly let us know if you will be<br>able to celebrate with us</p>
+          <p class="rsvp-deadline rv" style="--d:.4s" data-c="rsvp.deadline"></p>
+          <button class="btn btn--wine rv" style="--d:.55s" type="button" id="rsvpBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            RSVP Now
+          </button>
+          <ul class="contacts rv" style="--d:.7s" id="contactList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · COUPLE ARCH — thank you -->
+    <section class="scene scene--white" id="thanks" style="--ar:385/577" aria-label="Thank you">
+      <div class="stage">
+        <div class="zone zone--panel">
+          <p class="panel-text rv" style="--d:.2s" data-c="closingLine"></p>
+        </div>
+        <div class="zone zone--thanks">
+          <h2 class="script script--wine script--title rv rv--write" style="--d:.4s">Thank You</h2>
+          <p class="thanks-names rv" style="--d:.7s"><span data-c="first.name"></span> &amp; <span data-c="second.name"></span></p>
+          <p class="hashtag rv" style="--d:.8s" data-c="hashtag"></p>
+        </div>
+        <div class="zone zone--share">
+          <button class="btn btn--ghost rv" style="--d:.9s" type="button" id="shareBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+            Share Invitation
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- side navigation -->
+  <nav class="dots" id="dots" aria-label="Sections"></nav>
+
+  <!-- music toggle -->
+  <button class="music" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
+    <span class="music__ring" aria-hidden="true"></span>
+    <svg class="music__icon music__icon--note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <!-- Background music: "Nurun Ala Noor (Light Upon Light)" nasheed -->
+  <audio id="bgm" src="assets/audio/nasheed.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- add-to-calendar menu -->
+  <div class="sheet" id="calSheet" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="calSheetTitle">
+      <button class="sheet__x" type="button" data-close aria-label="Close">&times;</button>
+      <h3 class="sheet__title" id="calSheetTitle">Add to Calendar</h3>
+      <div class="sheet__actions">
+        <a class="btn btn--wine" id="gcalLink" target="_blank" rel="noopener">Google Calendar</a>
+        <button class="btn btn--ghost" type="button" id="icsBtn">Apple / Outlook (.ics)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RSVP form -->
+  <div class="sheet" id="rsvpSheet" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
+      <button class="sheet__x" type="button" data-close aria-label="Close">&times;</button>
+      <h3 class="sheet__title" id="rsvpTitle">RSVP</h3>
+      <form id="rsvpForm" class="form" novalidate>
+        <label>Your name
+          <input name="name" required autocomplete="name" maxlength="80">
+        </label>
+        <fieldset class="choice">
+          <legend>Will you attend?</legend>
+          <label><input type="radio" name="attend" value="yes" checked> Joyfully accept</label>
+          <label><input type="radio" name="attend" value="no"> Regretfully decline</label>
+        </fieldset>
+        <label class="guests">Number of guests
+          <input name="guests" type="number" min="1" max="20" value="1" inputmode="numeric">
+        </label>
+        <label><span>Message / Duas <span class="opt">(optional)</span></span>
+          <textarea name="message" rows="2" maxlength="300"></textarea>
+        </label>
+        <p class="form__err" id="rsvpErr" role="alert"></p>
+        <button class="btn btn--wine btn--block" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 8.5c.3 2.6 4.4 6.7 7 7l1.3-1.6-2.3-1.2-1 .9c-1-.4-2.6-2-3-3l.9-1-1.2-2.3z"/></svg>
+          Send via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
