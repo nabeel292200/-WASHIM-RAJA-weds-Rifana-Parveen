@@ -9,11 +9,16 @@
   --gold: #e3c48d;
   --gold-deep: #c49a55;
   --ivory: #f5eee3;
-  --ink: #4a1220;
-  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --display: "Playfair Display", Georgia, serif;
-  --script: "Great Vibes", "Pinyon Script", cursive;
-  --script2: "Pinyon Script", "Great Vibes", cursive;
+  --ink: #25403a;
+  --emerald: #0e4d3f;
+  --emerald-soft: #2f6f5d;
+  --brass: #94692a;
+  --champagne: #fbf0d6;
+  --night: #050d1f;
+  --serif: "Amiri", Georgia, "Times New Roman", serif;
+  --display: var(--serif);
+  --script: var(--serif);
+  --script2: var(--serif);
   --ease: cubic-bezier(.22, .8, .24, 1);
 }
 
@@ -57,8 +62,7 @@ button { font: inherit; color: inherit; }
 #family   { --bg: url(../assets/img/bismillah-cream.webp); }
 #date     { --bg: url(../assets/img/calendar-clean.webp); }
 #events   { --bg: url(../assets/img/floral-cream.webp); }
-#rsvp     { --bg: url(../assets/img/couple-floral.webp); }
-#thanks   { --bg: url(../assets/img/couple-arch.webp); }
+#thanks   { --bg: url(../assets/img/bismillah-arch.webp); }
 
 .stage {
   position: relative;
@@ -96,14 +100,15 @@ button { font: inherit; color: inherit; }
 /* ---------- typography ---------- */
 .eyebrow, .small-caps {
   font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: .28em;
-  font-size: 3.1cqw;
+  letter-spacing: .22em;
+  font-size: 2.9cqw;
   margin: 0;
 }
-.eyebrow--light { color: #f3dfc0; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
-.small-caps { color: var(--gold); letter-spacing: .16em; line-height: 1.7; font-size: 2.9cqw; }
+.eyebrow--light { color: #fbe9c0; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.small-caps { font-family: var(--display); color: var(--gold); letter-spacing: .14em; line-height: 1.8; font-size: 2.5cqw; }
 
 .script {
   font-family: var(--script);
@@ -122,31 +127,30 @@ button { font: inherit; color: inherit; }
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
 }
-.script--wine { color: var(--wine); }
-.script--blush { color: #9c4c5d; }
+.script--wine { color: var(--emerald); }
 
 .body-text {
-  font-size: 4.3cqw;
-  line-height: 1.45;
-  color: #f2e3cc;
+  font-size: 4.6cqw;
+  line-height: 1.4;
+  color: var(--champagne);
   margin: 0;
 }
-.body-text--sm { font-size: 3.9cqw; }
+.body-text--sm { font-size: 4.1cqw; }
 .body-text--wine { color: var(--ink); }
 
 .weds {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 4.6cqw;
-  color: #f2e3cc;
+  font-size: 5cqw;
+  color: #f6dfa6;
   margin: -.2em 0;
 }
-.weds--wine { color: var(--wine-soft); }
+.weds--wine { color: var(--brass); }
 .amp {
   display: block;
   font-family: var(--script2);
-  font-size: 9cqw;
-  color: #f1dcb4;
+  font-size: 10cqw;
+  color: #f6dfa6;
   line-height: 1;
   margin: .05em 0;
 }
@@ -164,7 +168,7 @@ button { font: inherit; color: inherit; }
   transform: translate(-50%, -50%) rotate(45deg);
 }
 .divider--gold { color: var(--gold); }
-.divider--wine { color: var(--wine-soft); }
+.divider--wine { color: var(--brass); }
 
 /* ---------- 1 · opening ---------- */
 .lamp-glow {
@@ -332,42 +336,47 @@ button { font: inherit; color: inherit; }
 .zone--invite .small-caps { margin-bottom: 1cqw; }
 
 /* ---------- 3 · families ---------- */
-.zone--family { left: 19%; right: 19%; top: 22.5%; bottom: 11%; gap: 1.1cqw; }
+.zone--family { left: 19%; right: 15%; top: 26%; bottom: 13%; gap: .9cqw; }
 .quote {
   margin: 0;
   font-style: italic;
-  font-size: 3.3cqw;
-  line-height: 1.4;
-  color: var(--wine-soft);
+  font-size: 3.2cqw;
+  line-height: 1.3;
+  color: var(--emerald-soft);
 }
 .quote-src {
   margin: 0;
-  font-size: 2.6cqw;
-  letter-spacing: .2em;
+  font-family: var(--display);
+  font-size: 2.4cqw;
+  letter-spacing: .18em;
   text-transform: uppercase;
-  color: var(--blush);
+  color: var(--brass);
 }
 .zone--family .divider { margin: 1.6cqw auto; width: 60%; }
+.rel { margin: .8cqw 0 0; font-family: var(--display); font-size: 2.3cqw; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); line-height: 1; }
+.family-parents span { display: block; }
+.family-parents .amp-s { display: block; font-family: var(--script); font-style: normal; font-weight: 400; font-size: 4.6cqw; line-height: .9; color: var(--brass); }
 .family-parents {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 3.5cqw;
-  line-height: 1.35;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 3.3cqw;
+  line-height: 1.25;
   color: var(--ink);
 }
 .host-line {
   margin: 2cqw auto 0;
   max-width: 62%;
   line-height: 1.6;
-  font-size: 2.7cqw;
-  letter-spacing: .22em;
+  font-family: var(--display);
+  font-size: 1.9cqw;
+  letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--blush);
+  color: var(--brass);
 }
 .family-line { margin: 0; font-family: var(--script2); font-size: 5cqw; color: var(--blush); line-height: 1; }
-.zone--family .body-text { font-size: 3.5cqw; margin: 2cqw 0 1cqw; color: #6a3340; font-style: italic; }
-.zone--family .script { font-size: 9.5cqw; }
+.zone--family .body-text { font-size: 3.4cqw; margin: 1.2cqw 0 0; color: #3b5a52; font-style: italic; }
+.zone--family .script { font-size: 8.6cqw; }
 
 /* ---------- 4 · calendar ---------- */
 .zone--calendar { left: 8%; right: 8%; top: 9%; bottom: 33%; justify-content: flex-start; }
@@ -376,7 +385,7 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: baseline; gap: .1em;
   font-family: var(--script2);
   font-weight: 400;
-  font-size: 9.5cqw;
+  font-size: 12cqw;
   color: var(--gold);
   line-height: 1.1;
 }
@@ -390,18 +399,19 @@ button { font: inherit; color: inherit; }
   justify-items: center;
 }
 .cal__wd {
-  font-family: var(--script2);
-  font-size: 4.3cqw;
-  color: #f0dfc4;
+  font-family: var(--display);
+  font-size: 3cqw;
+  letter-spacing: .04em;
+  color: #fbe9c0;
   margin-bottom: 1.8cqw;
 }
 .cal__d {
   position: relative;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 5.3cqw;
+  font-size: 4.8cqw;
   line-height: 1;
-  color: #fbecc9;
+  color: var(--champagne);
   width: 9cqw; text-align: center;
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -454,7 +464,7 @@ button { font: inherit; color: inherit; }
 .countdown-done {
   margin: 5cqw 0 0;
   font-family: var(--script);
-  font-size: 7.4cqw;
+  font-size: 9cqw;
   color: var(--gold);
 }
 .zone--calendar .btn { margin-top: 4.2cqw; }
@@ -479,8 +489,8 @@ button { font: inherit; color: inherit; }
 .btn:active { transform: scale(.97); }
 .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .btn--gold { color: var(--wine-deep); background: linear-gradient(135deg, #f3dcae, #d2a862); box-shadow: 0 4px 16px rgba(0,0,0,.3); }
-.btn--wine { color: #fbecc9; background: linear-gradient(135deg, #7b2338, var(--wine-deep)); box-shadow: 0 4px 16px rgba(74,18,32,.3); }
-.btn--ghost { color: var(--wine); border-color: rgba(92,20,38,.45); background: rgba(255,255,255,.5); }
+.btn--wine { color: var(--champagne); background: linear-gradient(135deg, #1b6b58, #07352b); box-shadow: 0 4px 16px rgba(7,53,43,.35); }
+.btn--ghost { color: var(--emerald); border-color: rgba(92,20,38,.45); background: rgba(255,255,255,.5); }
 .btn--block { width: 100%; }
 .btn--sm { font-size: max(12px, 3cqw); padding: .5em 1.1em; }
 
@@ -490,13 +500,13 @@ button { font: inherit; color: inherit; }
 .event {
   position: relative;
   padding: 3.6cqw 3cqw 3.4cqw;
-  border: 1px solid rgba(122,42,60,.3);
+  border: 1px solid rgba(148,105,42,.45);
   border-radius: 20cqw 20cqw 2cqw 2cqw;
   background: rgba(255, 251, 245, .62);
   box-shadow: 0 6px 18px rgba(92,20,38,.08);
   display: flex; flex-direction: column; align-items: center; gap: .9cqw;
 }
-.event__title { margin: 1cqw 0 0; font-family: var(--script); font-weight: 400; font-size: 8cqw; color: var(--wine); line-height: 1.05; }
+.event__title { margin: 1cqw 0 0; font-family: var(--script); font-weight: 400; font-size: 11cqw; color: var(--emerald); line-height: 1.05; }
 .event__when {
   margin: 0;
   font-family: var(--display);
@@ -505,42 +515,12 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
   color: var(--ink);
 }
-.event__time { margin: 0; font-size: 3.6cqw; font-style: italic; color: var(--wine-soft); }
-.event__venue { margin: .8cqw 0 0; font-weight: 600; font-size: 3.9cqw; color: var(--ink); line-height: 1.25; }
-.event__addr { margin: 0; font-size: 3.3cqw; color: #6a3340; line-height: 1.3; }
+.event__time { margin: 0; font-size: 4cqw; font-style: italic; color: var(--brass); }
+.event__venue { margin: .8cqw 0 0; font-weight: 700; font-size: 4.2cqw; color: var(--ink); line-height: 1.25; }
+.event__addr { margin: 0; font-size: 3.7cqw; color: #3b5a52; line-height: 1.3; }
 .event .btn { margin-top: 1.4cqw; }
 .events--many .event { padding: 2.4cqw 3cqw; border-radius: 3cqw; }
-.events--many .event__title { font-size: 6.6cqw; }
-
-/* ---------- 6 · rsvp ---------- */
-.zone--rsvp { left: 6%; right: 6%; top: 19%; bottom: 52%; gap: 2.6cqw; }
-.zone--rsvp .script--title { font-size: 11cqw; }
-.zone--rsvp .body-text { text-shadow: 0 0 8px rgba(255,255,255,.9); }
-.rsvp-deadline { margin: 0; font-size: 3.4cqw; font-style: italic; color: var(--blush); }
-.rsvp-deadline:empty, .hashtag:empty { display: none; }
-.contacts {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4cqw 3cqw;
-  font-size: 3.4cqw; color: var(--ink);
-}
-.contacts:empty { display: none; }
-.contacts a { color: var(--wine); text-decoration: none; font-weight: 600; }
-
-/* ---------- 7 · thank you ---------- */
-.zone--panel { left: 19.5%; width: 28%; top: 51%; height: 17%; }
-.panel-text {
-  margin: 0;
-  font-style: italic;
-  font-size: 3cqw;
-  line-height: 1.4;
-  color: var(--wine);
-}
-.zone--thanks { left: 4%; right: 4%; top: 82.5%; height: 10%; gap: .8cqw; justify-content: flex-start; }
-.zone--thanks .script--title { font-size: 9.5cqw; line-height: .95; }
-.thanks-names { margin: 0; font-family: var(--display); font-size: 2.9cqw; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
-.hashtag { margin: 0; font-size: 3cqw; color: var(--blush); }
-.zone--share { left: 0; right: 0; top: 93.4%; bottom: .6%; }
-.zone--share .btn { font-size: max(11px, 2.7cqw); padding: .35em 1.1em; background: rgba(255,255,255,.9); }
+.events--many .event__title { font-size: 8cqw; }
 
 /* ---------- petals ---------- */
 #petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
@@ -633,29 +613,9 @@ button { font: inherit; color: inherit; }
   font-size: 28px; line-height: 1;
   color: var(--wine); cursor: pointer;
 }
-.sheet__title { margin: 0 0 16px; text-align: center; font-family: var(--script); font-weight: 400; font-size: 40px; color: var(--wine); }
+.sheet__title { margin: 0 0 16px; text-align: center; font-family: var(--script); font-weight: 400; font-size: 44px; color: var(--emerald); }
 .sheet__actions { display: flex; flex-direction: column; gap: 12px; }
 .sheet__actions .btn { font-size: 15px; }
-
-.form { display: flex; flex-direction: column; gap: 14px; }
-.form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; color: var(--ink); }
-.form input:not([type=radio]), .form textarea {
-  font: 500 16px/1.3 var(--serif);
-  padding: 11px 14px;
-  border: 1px solid rgba(92,20,38,.3);
-  border-radius: 12px;
-  background: rgba(255,255,255,.85);
-  color: var(--ink);
-  resize: vertical;
-}
-.form input:focus, .form textarea:focus { outline: 2px solid rgba(196,154,85,.7); border-color: var(--gold-deep); }
-.choice { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.choice legend { font-weight: 600; font-size: 15px; color: var(--ink); margin-bottom: 6px; padding: 0; }
-.choice label { flex-direction: row; align-items: center; gap: 10px; font-weight: 500; }
-.choice input { accent-color: var(--wine); width: 18px; height: 18px; }
-.opt { font-weight: 400; font-style: italic; color: var(--blush); }
-.form__err { margin: 0; min-height: 1em; color: #a3122e; font-size: 14px; }
-.form .btn { font-size: 16px; margin-top: 4px; }
 
 /* ---------- toast ---------- */
 .toast {
@@ -677,3 +637,28 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   #petals { display: none; }
 }
+
+/* ---------- one font everywhere (Amiri), bold ---------- */
+body, body * { font-weight: 700 !important; font-style: normal !important; }
+
+/* Amiri is much larger than the old script font, so names and titles are scaled down */
+.script { font-size: 9cqw; line-height: 1.35; }
+.script--lg { font-size: 9.6cqw; }
+.script--title { font-size: 9cqw; }
+.names .script { font-size: 10cqw; line-height: 1.35; }
+.zone--invite { gap: 2cqw; }
+.zone--family .script { font-size: 6.4cqw; line-height: 1.25; }
+.amp { font-size: 7cqw; }
+.family-parents .amp-s { font-size: 3.4cqw; line-height: 1; }
+.family-line { font-size: 4cqw; }
+.seal__text { font-size: 5cqw; line-height: 1.25; }
+.cal-title { font-size: 9cqw; }
+.countdown-done { font-size: 7cqw; }
+.event__title { font-size: 7.6cqw; line-height: 1.25; }
+.events--many .event__title { font-size: 6cqw; }
+.sheet__title { font-size: 32px; }
+.zone--family { top: 28%; bottom: 11%; gap: .7cqw; }
+
+/* ---------- 6 · thank you & blessing ---------- */
+.zone--thanks { left: 13%; right: 13%; top: 21%; bottom: 17%; gap: 2cqw; }
+.dua { margin: 0; font-size: 6cqw; line-height: 1.9; color: #f6dfa6; }

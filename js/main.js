@@ -33,9 +33,14 @@
   /* ---------- host side: whose family is inviting decides the name order ---------- */
   var bride = W.bride || {}, groom = W.groom || {};
   var groomSide = W.hostSide !== 'bride';
+  // "m. ahamed WASHIM raja" -> "M. Ahamed Washim Raja" (first letter of every word capital)
+  function titleCase(s) {
+    return String(s || '').toLowerCase().replace(/(^|[\s.\-'(&])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
   function person(p, isGroom) {
-    return { name: p.name || '', parents: p.parents || '',
-             relation: p.parents ? (isGroom ? 'S/o ' : 'D/o ') + p.parents : '' };
+    var parents = titleCase(p.parents);
+    return { name: titleCase(p.name), parents: parents,
+             relLabel: parents ? (isGroom ? "Groom's Parents" : "Bride's Parents") : '' };
   }
   W.first = groomSide ? person(groom, true) : person(bride, false);
   W.second = groomSide ? person(bride, false) : person(groom, true);
@@ -54,6 +59,12 @@
     var v = lookup(el.getAttribute('data-c'));
     if (v == null || v === '') { el.hidden = true; return; }
     el.textContent = v;
+  });
+  // show the two parents on separate lines, joined by a small ornament
+  $$('.family-parents').forEach(function (el) {
+    if (el.hidden) return;
+    el.innerHTML = el.textContent.split('&').map(function (n) { return '<span>' + n.trim().replace(/</g, '&lt;') + '</span>'; })
+      .join('<em class="amp-s">&amp;</em>');
   });
   // elements that only make sense when all the named fields are filled in
   $$('[data-needs]').forEach(function (el) {
@@ -147,14 +158,6 @@
     }).join('');
   })();
 
-  /* ---------- contacts ---------- */
-  (function buildContacts() {
-    var ul = $('#contactList');
-    ul.innerHTML = (W.contacts || []).filter(function (c) { return c && c.phone; }).map(function (c) {
-      return '<li>' + esc(c.name) + ': <a href="tel:' + esc(c.phone.replace(/[^\d+]/g, '')) + '">' + esc(c.phone) + '</a></li>';
-    }).join('');
-  })();
-
   /* ---------- sheets (modals) ---------- */
   var lastFocus = null;
   function openSheet(el) {
@@ -228,43 +231,6 @@
       toast('Calendar file downloaded');
     });
   })();
-
-  /* ---------- RSVP via WhatsApp ---------- */
-  (function setupRsvp() {
-    var form = $('#rsvpForm'), err = $('#rsvpErr'), guests = $('.guests', form);
-    $('#rsvpBtn').addEventListener('click', function () { openSheet($('#rsvpSheet')); });
-    form.addEventListener('change', function () {
-      guests.hidden = form.attend.value === 'no';
-    });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = form.name.value.trim();
-      if (!name) { err.textContent = 'Please enter your name.'; form.name.focus(); return; }
-      err.textContent = '';
-      var yes = form.attend.value === 'yes';
-      var n = Math.max(1, Math.min(20, parseInt(form.guests.value, 10) || 1));
-      var msg = 'Assalamu Alaikum! RSVP for the wedding of ' + coupleName + '\n\n' +
-        'Name: ' + name + '\n' +
-        (yes ? 'Attending: Yes, in shaa Allah\nGuests: ' + n : 'Attending: Sorry, unable to attend') +
-        (form.message.value.trim() ? '\nMessage: ' + form.message.value.trim() : '');
-      var num = String((W.rsvp && W.rsvp.whatsapp) || '').replace(/\D/g, '');
-      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-      closeSheet($('#rsvpSheet'));
-      toast('Opening WhatsApp…');
-    });
-  })();
-
-  /* ---------- share ---------- */
-  $('#shareBtn').addEventListener('click', function () {
-    var data = { title: document.title, text: 'You are invited to the wedding of ' + coupleName, url: location.href.split('#')[0] };
-    if (navigator.share) {
-      navigator.share(data).catch(function () {});
-    } else if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(data.url).then(function () { toast('Link copied'); }, function () { toast(data.url); });
-    } else {
-      toast(data.url);
-    }
-  });
 
   /* ---------- music ---------- */
   var audio = $('#bgm'), mBtn = $('#musicBtn'), wantMusic = false, fadeT;

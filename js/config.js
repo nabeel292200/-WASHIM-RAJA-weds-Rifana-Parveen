@@ -8,8 +8,8 @@ window.WEDDING = {
   hostSide: "groom",
 
   /* parents: e.g. "Mr. X & Mrs. Y" — shown as "S/o …" (groom) / "D/o …" (bride) */
-  groom: { name: "M. Ahamed Washim Raja", parents: "" },
-  bride: { name: "A. Rifana Parveen", parents: "" },
+  groom: { name: "M. Ahamed Washim Raja", parents: "S. Mohamed Ali & M. Sagubar Nisha" },
+  bride: { name: "A. Rifana Parveen", parents: "A. Alavudeen & A. Raseetha Beena" },
 
   /* Main wedding date & time — drives the calendar, countdown and
      "Add to Calendar". Format: YYYY-MM-DDTHH:MM:SS+TZ (+05:30 = IST). */
@@ -17,7 +17,7 @@ window.WEDDING = {
 
   /* Text on the invitation pages (worded for the groom's family) */
   heroEyebrow: "The Nikkah Of",
-  connector: "with",
+  connector: "weds",
   blessingLine: "With the blessings of Almighty Allah",
   inviteNote: "We joyfully invite you to share in the happiness of our beloved son's Nikkah",
   invitationLine: "We cordially invite you and your family to grace the Nikkah ceremony of our beloved son",
@@ -40,18 +40,5 @@ window.WEDDING = {
     }
   ],
 
-  /* RSVP: WhatsApp number in international format, digits only
-     (e.g. "919876543210"). If empty, WhatsApp opens its contact picker. */
-  rsvp: {
-    whatsapp: "",
-    deadline: ""
-  },
 
-  /* Contact people shown on the RSVP page (optional) */
-  contacts: [
-    /* { name: "Name", phone: "+91 98765 43210" } */
-  ],
-
-  closingLine: "Your presence and prayers will be the greatest blessing on our special day",
-  hashtag: ""
 };
