@@ -27,9 +27,61 @@
     <!-- 1 · OPENING — lamp & candles -->
     <section class="scene scene--opening" id="opening" style="--ar:327/583" aria-label="Opening">
       <div class="stage">
-        <div class="lamp-glow" aria-hidden="true"></div>
-        <div class="candle-glow" aria-hidden="true"></div>
+        <!-- background with a slow "camera" movement -->
+        <div class="film" aria-hidden="true">
+          <div class="lamp-glow"></div>
+          <div class="candle-glow"></div>
+        </div>
         <div class="lights-off" aria-hidden="true"></div>
+
+        <!-- rotating Islamic star pattern -->
+        <svg class="geo" viewBox="-100 -100 200 200" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width=".6">
+            <rect x="-62" y="-62" width="124" height="124"/>
+            <rect x="-62" y="-62" width="124" height="124" transform="rotate(45)"/>
+            <rect x="-34" y="-34" width="68" height="68" transform="rotate(22.5)"/>
+            <rect x="-34" y="-34" width="68" height="68" transform="rotate(-22.5)"/>
+            <circle r="48"/><circle r="90"/><circle r="95" stroke-dasharray="1.5 4"/>
+          </g>
+        </svg>
+
+        <!-- pointed arch that draws itself in gold -->
+        <svg class="mihrab" viewBox="0 0 100 180" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="100" d="M3 180V72C3 42 32 26 50 3C68 26 97 42 97 72V180"/>
+        </svg>
+
+        <!-- crescent moon & star -->
+        <svg class="crescent" viewBox="0 0 100 100" aria-hidden="true">
+          <mask id="moonCut"><rect width="100" height="100" fill="#fff"/><circle cx="62" cy="40" r="34" fill="#000"/></mask>
+          <circle cx="46" cy="52" r="40" fill="#f3d795" mask="url(#moonCut)"/>
+          <path class="crescent__star" d="M70 30l3.5 8.5 9 .7-6.9 5.9 2.1 8.9-7.7-4.8-7.7 4.8 2.1-8.9-6.9-5.9 9-.7z" fill="#fff3cf"/>
+        </svg>
+
+        <!-- hanging lanterns -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <radialGradient id="lampG" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc766"/><stop offset="1" stop-color="#b86a1c"/></radialGradient>
+            <symbol id="fanoos" viewBox="0 0 60 130">
+              <line x1="30" y1="0" x2="30" y2="30" stroke="#c9a15a" stroke-width="1.4"/>
+              <circle cx="30" cy="30" r="2.6" fill="none" stroke="#e3c48d" stroke-width="1.4"/>
+              <path d="M21 41 30 31l9 10z" fill="#c9a15a"/>
+              <path d="M19 41h22l6 24-6 24H19l-6-24z" fill="url(#lampG)" stroke="#e3c48d" stroke-width="1.5"/>
+              <path d="M30 41v48M24.5 41 19 65l5.5 24M35.5 41 41 65l-5.5 24" fill="none" stroke="#7a3f0e" stroke-opacity=".6" stroke-width="1"/>
+              <path d="M17 89h26l-4 9H21z" fill="#c9a15a"/>
+              <line x1="30" y1="98" x2="30" y2="118" stroke="#e3c48d" stroke-width="1.2"/>
+              <path d="M30 116l-3.5 10h7z" fill="#e3c48d"/>
+            </symbol>
+          </defs>
+        </svg>
+        <div class="fanoos fanoos--1" aria-hidden="true">
+          <svg viewBox="0 0 60 130"><use href="#fanoos"/></svg>
+        </div>
+        <div class="fanoos fanoos--2" aria-hidden="true">
+          <svg viewBox="0 0 60 130"><use href="#fanoos"/></svg>
+        </div>
+
+        <!-- rising golden light (filled by main.js) -->
+        <div class="sparks" id="sparks" aria-hidden="true"></div>
 
         <div class="opening-gate" id="gate">
           <p class="eyebrow eyebrow--light">You are cordially invited</p>
@@ -41,6 +93,7 @@
         </div>
 
         <div class="opening-names" id="heroNames">
+          <p class="bismillah anim" style="--d:0s" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <p class="eyebrow eyebrow--light anim" style="--d:.2s" data-c="heroEyebrow"></p>
           <h1 class="names">
             <span class="script script--gold anim anim--write" style="--d:.6s" data-c="first.name"></span>

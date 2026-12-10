@@ -270,6 +270,17 @@
     else if (wantMusic) { audio.play().catch(function () {}); fadeTo(0.7, 800); }
   });
 
+  /* ---------- opening page: rising golden light ---------- */
+  (function sparks() {
+    var box = $('#sparks');
+    for (var i = 0; i < 24; i++) {
+      var d = document.createElement('i'), size = 2 + Math.random() * 3, time = 7 + Math.random() * 8;
+      d.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size + 'px;' +
+        'animation-duration:' + time + 's;animation-delay:-' + (Math.random() * time) + 's';
+      box.appendChild(d);
+    }
+  })();
+
   /* ---------- falling petals ---------- */
   var petals = (function () {
     var cv = $('#petals'), ctx = cv.getContext('2d'), list = [], raf = 0, w, h, dpr;

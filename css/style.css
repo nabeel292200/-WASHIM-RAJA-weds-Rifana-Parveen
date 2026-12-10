@@ -77,8 +77,6 @@ button { font: inherit; color: inherit; }
   aspect-ratio: auto;
   height: 100vh; height: 100svh;
   min-height: calc(var(--col) * 1.5);
-  background-size: cover;
-  background-position: center top;
 }
 /* soft blend where one artwork meets the next */
 .scene + .scene .stage::before {
@@ -662,3 +660,69 @@ body, body * { font-weight: 700 !important; font-style: normal !important; }
 /* ---------- 6 · thank you & blessing ---------- */
 .zone--thanks { left: 13%; right: 13%; top: 21%; bottom: 17%; gap: 2cqw; }
 .dua { margin: 0; font-size: 6cqw; line-height: 1.9; color: #f6dfa6; }
+
+/* ---------- 1 · opening animation ---------- */
+.scene--opening .stage { background: #3a0a15; }
+.film {
+  position: absolute; inset: 0;
+  background: var(--bg) center top / cover no-repeat;
+  transform-origin: 50% 20%;
+  animation: camera 18s ease-in-out infinite alternate;
+}
+@keyframes camera { from { transform: scale(1); } to { transform: scale(1.09); } }
+
+.geo, .mihrab, .crescent, .fanoos, .sparks { position: absolute; pointer-events: none; }
+.geo {
+  left: 50%; top: 50%; width: 120cqw; aspect-ratio: 1;
+  translate: -50% -50%;
+  color: var(--gold); opacity: .13;
+  animation: spin 90s linear infinite;
+}
+.mihrab { left: 5%; width: 90%; top: 15%; height: 69%; fill: none; stroke: var(--gold); opacity: .7; }
+.mihrab path {
+  stroke-width: .45; stroke-dasharray: 100; stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 4px rgba(255,200,110,.8));
+  animation: draw 3.5s ease-out .3s forwards;
+}
+.crescent {
+  right: 15%; top: 15.5%; width: 12cqw; height: 12cqw; overflow: visible;
+  filter: drop-shadow(0 0 2.5cqw rgba(255,218,140,.8));
+  animation: moonFloat 6s ease-in-out infinite;
+}
+.crescent__star { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes moonFloat { 50% { transform: translateY(2cqw) rotate(-6deg); } }
+@keyframes twinkle { 50% { opacity: .35; transform: scale(.65) rotate(25deg); } }
+
+.fanoos { top: -2%; width: 11cqw; transform-origin: 50% 0; animation: sway 4.5s ease-in-out infinite alternate; }
+.fanoos svg { display: block; width: 100%; height: auto; overflow: visible; animation: lanternGlow 2.2s ease-in-out infinite alternate; }
+.fanoos::before { /* chain, so the lantern hangs lower */
+  content: ""; display: block; margin: 0 auto; width: 1px; height: 22cqw; background: #c9a15a;
+}
+.fanoos--1 { left: 3%; }
+.fanoos--2 { right: 3%; animation-duration: 5.6s; animation-delay: -2s; }
+.fanoos--2::before { height: 34cqw; }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes lanternGlow {
+  from { filter: drop-shadow(0 0 1cqw rgba(255,185,90,.5)); }
+  to   { filter: drop-shadow(0 0 4cqw rgba(255,200,110,.95)); }
+}
+
+.sparks { inset: 0; overflow: hidden; }
+.sparks i {
+  position: absolute; bottom: -3%;
+  border-radius: 50%;
+  background: #ffe3a3;
+  box-shadow: 0 0 8px 2px rgba(255,200,100,.75);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: .9; }
+  50% { transform: translate(4cqw, -90cqw); }
+  85% { opacity: .5; }
+  100% { opacity: 0; transform: translate(-3cqw, -180cqw); }
+}
+
+.opening-names { z-index: 2; }
+.bismillah { margin: 0 0 2.5cqw; font-size: 5.6cqw; line-height: 1.6; color: #f6dfa6; text-shadow: 0 0 14px rgba(255,200,110,.75); }
