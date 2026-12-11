@@ -6,6 +6,13 @@ const GOOGLE_CALENDAR =
   '&dates=20270124T053000Z/20270124T063000Z' +
   '&location=' + VENUE_QUERY
 
+// January 2027 starts on a Friday
+const MONTH_DAYS = [...Array(5).fill(''), ...Array.from({ length: 31 }, (_, i) => i + 1)]
+
+const WHATSAPP_SHARE =
+  'https://wa.me/?text=' +
+  encodeURIComponent('You are warmly invited to our Nikkah on Sunday, 24 January 2027. ' + (typeof location !== 'undefined' ? location.href : ''))
+
 const Divider = () => <div className="gold-divider reveal" aria-hidden="true"><i></i></div>
 
 export default function Page() {
@@ -15,7 +22,10 @@ export default function Page() {
         <div className="opening-stage">
           <video id="opening-video" src="assets/opening-video.mp4" poster="assets/opening-poster.jpg" muted playsInline preload="auto"></video>
 
+          <div className="opening-shade"></div>
+
           <div className="opening-top">
+            <p className="arabic" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
             <p className="opening-kicker">You are invited</p>
             <p className="opening-title">Our Nikkah</p>
           </div>
@@ -26,19 +36,22 @@ export default function Page() {
         </div>
       </div>
 
+      <div className="petals" aria-hidden="true"></div>
+
       <section id="hero" className="bg-section">
-        <div className="particles"></div>
         <div className="content hero-inner">
           <div className="arabic reveal" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
           <p className="eyebrow reveal">The Nikkah of</p>
           <h1>
-            <span className="name reveal">M. Ahamed<br />Washim Raja</span>
-            <span className="amp reveal">weds</span>
-            <span className="name reveal">A. Rifana<br />Parveen</span>
+            <span className="initial reveal">M. Ahamed</span>
+            <span className="name foil write">Washim Raja</span>
+            <span className="amp reveal">&amp;</span>
+            <span className="initial reveal">A.</span>
+            <span className="name foil write">Rifana Parveen</span>
           </h1>
           <div className="date-pill reveal">Sunday · 24 January 2027</div>
         </div>
-        <div className="scroll-indicator"><span>Scroll</span><div className="line"></div></div>
+        <div className="scroll-indicator">Scroll down ↓</div>
       </section>
 
       <section id="family" className="bg-section">
@@ -46,7 +59,7 @@ export default function Page() {
           <p className="verse reveal">“And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy.”</p>
           <p className="verse-source reveal">Surah Ar-Rum 30:21</p>
           <Divider />
-          <h2 className="section-title reveal">With Joyful Hearts</h2>
+          <h2 className="section-title foil reveal">With Joyful Hearts</h2>
           <p className="section-sub reveal">With the blessings of Almighty Allah, we invite you and your family to grace the Nikkah of our beloved son</p>
           <div className="families stagger-group">
             <div className="family-card">
@@ -63,25 +76,27 @@ export default function Page() {
 
       <section id="event" className="bg-section">
         <div className="content">
-          <p className="eyebrow reveal">Save the date</p>
-          <h2 className="section-title reveal">The Nikkah</h2>
+          <p className="eyebrow reveal">Mark your calendar</p>
+          <h2 className="section-title foil reveal">Save the Date</h2>
           <Divider />
-          <div className="date-block reveal">
-            <span className="side">Sunday</span>
-            <span className="day">24</span>
-            <span className="side">11 AM</span>
+          <div className="calendar reveal">
+            <p className="calendar-month">January 2027</p>
+            <div className="calendar-grid">
+              {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <span key={'w' + i} className="dow">{d}</span>)}
+              {MONTH_DAYS.map((d, i) => <span key={i} className={d === 24 ? 'wedding' : undefined}>{d}</span>)}
+            </div>
           </div>
-          <p className="month reveal">January 2027</p>
-          <p className="time reveal">11:00 AM — 12:00 PM</p>
-          <Divider />
-          <p className="venue-line reveal">Sangamam Marriage Hall<br /><span>Podanur, Coimbatore</span></p>
+          <div className="when reveal">
+            <p className="day-name">Sunday, 24th January</p>
+            <p className="time">11:00 AM — 12:00 PM</p>
+          </div>
         </div>
       </section>
 
       <section id="countdown" className="bg-section">
         <div className="content">
           <p className="eyebrow reveal">Counting the moments</p>
-          <h2 className="section-title reveal">Until the Blessed Day</h2>
+          <h2 className="section-title foil reveal">Until the Blessed Day</h2>
           <Divider />
           <div className="countdown-grid reveal">
             <div className="count-card"><div className="num" id="cd-days">00</div><div className="lbl">Days</div></div>
@@ -98,9 +113,10 @@ export default function Page() {
 
       <section id="location" className="bg-section">
         <div className="content">
-          <h2 className="section-title reveal">Find Your Way</h2>
-          <p className="section-sub reveal">We can’t wait to welcome you</p>
+          <p className="eyebrow reveal">Join us at</p>
+          <h2 className="section-title foil reveal">The Venue</h2>
           <div className="venue-card reveal">
+            <span className="pin" aria-hidden="true">📍</span>
             <h3 className="venue-name">Sangamam Marriage Hall</h3>
             <p className="venue-place">Podanur, Coimbatore</p>
             <div className="venue-map">
@@ -116,9 +132,10 @@ export default function Page() {
           <div className="arabic reveal" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
           <p className="dua reveal">May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p>
           <Divider />
-          <h2 className="reveal">Thank You</h2>
-          <p className="reveal">Your presence and prayers will be the greatest blessing on our special day.</p>
+          <h2 className="foil reveal">Thank You</h2>
+          <p className="thanks-text reveal">Your presence and prayers will be the greatest blessing on our special day.</p>
           <p className="eyebrow reveal">With best compliments from the groom’s family</p>
+          <a className="map-btn reveal" href={WHATSAPP_SHARE} target="_blank" rel="noopener">Share on WhatsApp</a>
         </div>
       </section>
 

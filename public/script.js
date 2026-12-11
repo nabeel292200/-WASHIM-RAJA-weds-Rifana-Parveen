@@ -61,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.body.style.overflow = 'hidden';
   gsap.set('#hero .reveal', { opacity:0 });
+  gsap.set('#hero .write', { clipPath:'inset(-20% 100% -20% 0)' });
 
   openBtn.addEventListener('click', startExperience);
   // hold on the finished card so guests can read it
@@ -71,8 +72,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function introReveal(){
     gsap.fromTo('#hero .reveal',
       { opacity:0, y:40, filter:'blur(6px)' },
-      { opacity:1, y:0, filter:'blur(0px)', duration:1.2, stagger:.2, ease:'power3.out' }
+      { opacity:1, y:0, filter:'blur(0px)', duration:1.2, stagger:.25, ease:'power3.out' }
     );
+    // the names appear as if being written, left to right
+    gsap.to('#hero .write', { clipPath:'inset(-20% 0% -20% 0)', duration:1.8, stagger:.9, delay:.5, ease:'power1.inOut', clearProps:'clipPath' });
   }
 
   /* ---------------- Scroll reveals ---------------- */
@@ -91,27 +94,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ---------------- Floating particles (hero) ---------------- */
-  const particleWrap = document.querySelector('.particles');
-  if (particleWrap && !reducedMotion){
-    for (let i=0;i<26;i++){
-      const p = document.createElement('div');
-      p.className = 'particle';
-      const size = 3 + Math.random()*5;
+  /* ---------------- Falling petals (every page) + sparkles ---------------- */
+  const rand = (min, max) => min + Math.random()*(max-min);
+  if (!reducedMotion){
+    const petalWrap = document.querySelector('.petals');
+    for (let i=0;i<16;i++){
+      const p = document.createElement('span');
+      p.className = 'petal' + ['', ' blush', '', ' gold'][i%4];
+      const size = i%4 === 3 ? rand(5,8) : rand(10,18);
       p.style.width = p.style.height = size+'px';
-      p.style.left = Math.random()*100+'%';
-      p.style.top = Math.random()*100+'%';
-      particleWrap.appendChild(p);
-      gsap.to(p, {
-        y: -80 - Math.random()*120,
-        x: (Math.random()-0.5)*60,
-        opacity:0,
-        duration: 6+Math.random()*6,
-        repeat:-1,
-        delay: Math.random()*6,
-        ease:'sine.inOut'
-      });
+      p.style.left = rand(0,95)+'%';
+      p.style.animationDuration = rand(8,15)+'s';
+      p.style.animationDelay = -rand(0,15)+'s';
+      petalWrap.appendChild(p);
     }
+    document.querySelectorAll('.bg-section').forEach(section => {
+      const wrap = document.createElement('div');
+      wrap.className = 'sparkles';
+      for (let i=0;i<14;i++){
+        const s = document.createElement('span');
+        s.className = 'sparkle';
+        s.style.width = s.style.height = rand(5,11)+'px';
+        s.style.left = rand(3,95)+'%';
+        s.style.top = rand(3,95)+'%';
+        s.style.animationDuration = rand(2,5)+'s';
+        s.style.animationDelay = -rand(0,5)+'s';
+        wrap.appendChild(s);
+      }
+      section.appendChild(wrap);
+    });
   }
 
   /* ---------------- Countdown ---------------- */
