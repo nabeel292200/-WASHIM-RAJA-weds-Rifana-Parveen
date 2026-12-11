@@ -1,29 +1,26 @@
-# -WASHIM-RAJA-weds-Rifana-Parveen
+# Washim Raja weds Rifana Parveen
 
 Digital Nikkah invitation (groom's side) for **M. Ahamed Washim Raja** & **A. Rifana Parveen**
 — Sunday, 24 January 2027 · 11:00 AM – 12:00 PM · Sangamam Marriage Hall, Podanur, Coimbatore.
 
+Built with React + Vite.
+
 ## Run locally
 
 ```bash
+npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. No dependencies to install — it is a static site served by `serve.js`.
+Then open http://localhost:5180.
 
-## Edit the details
+## Edit
 
-All names, dates, venue, RSVP number and wording live in [`js/config.js`](js/config.js).
-Set `hostSide` to `"groom"` or `"bride"` to choose whose name comes first.
+- `src/Page.jsx` – all wording, names, venue and calendar link
+- `public/script.js` – opening sequence, countdown date, music
+- `public/style.css` – colours and fonts
+- `public/assets/` – opening video, backgrounds, nasheed, calendar file
 
-## Structure
+## Publish
 
-- `index.html` – page markup (7 illustrated sections, one continuous scroll)
-- `css/style.css`, `css/fonts.css` – styling and self-hosted fonts
-- `js/main.js` – calendar, countdown, RSVP via WhatsApp, add-to-calendar, music, petals, smooth scrolling
-- `assets/` – images, fonts and background nasheed
-
-## Publish (GitHub Pages)
-
-Settings → Pages → Deploy from branch → `main` / root. The invitation will be live at
-`https://<username>.github.io/-WASHIM-RAJA-weds-Rifana-Parveen/`.
+`npm run build`, then host the `dist/` folder (Vercel detects this automatically).

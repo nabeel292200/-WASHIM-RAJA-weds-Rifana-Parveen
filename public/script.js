@@ -1,0 +1,138 @@
+/* ============================================================
+   Washim & Rifana — site script
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- Lenis smooth scroll ---------------- */
+  if (!reducedMotion && window.Lenis){
+    const lenis = new Lenis({ lerp:0.1, smoothWheel:true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time)=>{ lenis.raf(time*1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* ---------------- Opening sequence ----------------
+     tap → envelope video plays, the card rises out with the details → page */
+  const openingEl = document.getElementById('opening');
+  const video = document.getElementById('opening-video');
+  const skipBtn = document.getElementById('skip-btn');
+  const openBtn = document.getElementById('open-invitation-btn');
+  const music = document.getElementById('bg-music');
+  const musicFab = document.getElementById('music-fab');
+
+  let started = false, openingDone = false;
+
+  function setPlaying(on){
+    musicFab.classList.toggle('playing', on);
+    musicFab.classList.toggle('needs-tap', !on);
+  }
+  music.addEventListener('playing', () => setPlaying(true));
+  music.addEventListener('pause', () => setPlaying(false));
+
+  function startExperience() {
+    if (started) return;
+    started = true;
+    openingEl.classList.add('started');
+
+    music.volume = 0.55;
+    music.play().catch(() => {});
+
+    video.play().catch(finishOpening);
+    setTimeout(finishOpening, 20000); // in case the video stalls on a slow network
+  }
+
+  function finishOpening(){
+    if (openingDone) return;
+    openingDone = true;
+    gsap.to(openingEl, {
+      opacity:0, duration:.9, ease:'power2.inOut',
+      onComplete: () => {
+        openingEl.style.display = 'none';
+        document.body.style.overflow = '';
+        introReveal();
+        ScrollTrigger.refresh();
+      }
+    });
+  }
+
+  document.body.style.overflow = 'hidden';
+  gsap.set('#hero .reveal', { opacity:0 });
+
+  openBtn.addEventListener('click', startExperience);
+  // hold on the finished card so guests can read it
+  video.addEventListener('ended', () => setTimeout(finishOpening, 2000));
+  video.addEventListener('error', () => { if (started) finishOpening(); });
+  skipBtn.addEventListener('click', finishOpening);
+
+  function introReveal(){
+    gsap.fromTo('#hero .reveal',
+      { opacity:0, y:40, filter:'blur(6px)' },
+      { opacity:1, y:0, filter:'blur(0px)', duration:1.2, stagger:.2, ease:'power3.out' }
+    );
+  }
+
+  /* ---------------- Scroll reveals ---------------- */
+  gsap.utils.toArray('.reveal').forEach(el => {
+    if (el.closest('#hero')) return; // handled by intro
+    gsap.fromTo(el, { opacity:0, y:36, filter:'blur(4px)' }, {
+      opacity:1, y:0, filter:'blur(0px)', duration:1.1, ease:'power3.out',
+      scrollTrigger:{ trigger: el, start:'top 92%' }
+    });
+  });
+
+  gsap.utils.toArray('.stagger-group').forEach(group => {
+    gsap.fromTo(group.children, { opacity:0, y:50 }, {
+      opacity:1, y:0, duration:.9, stagger:.2, ease:'power3.out',
+      scrollTrigger:{ trigger: group, start:'top 92%' }
+    });
+  });
+
+  /* ---------------- Floating particles (hero) ---------------- */
+  const particleWrap = document.querySelector('.particles');
+  if (particleWrap && !reducedMotion){
+    for (let i=0;i<26;i++){
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = 3 + Math.random()*5;
+      p.style.width = p.style.height = size+'px';
+      p.style.left = Math.random()*100+'%';
+      p.style.top = Math.random()*100+'%';
+      particleWrap.appendChild(p);
+      gsap.to(p, {
+        y: -80 - Math.random()*120,
+        x: (Math.random()-0.5)*60,
+        opacity:0,
+        duration: 6+Math.random()*6,
+        repeat:-1,
+        delay: Math.random()*6,
+        ease:'sine.inOut'
+      });
+    }
+  }
+
+  /* ---------------- Countdown ---------------- */
+  const weddingDate = new Date('2027-01-24T11:00:00+05:30').getTime();
+  const dEl=document.getElementById('cd-days'), hEl=document.getElementById('cd-hours'),
+        mEl=document.getElementById('cd-mins'), sEl=document.getElementById('cd-secs');
+  function tick(){
+    const diff = Math.max(0, weddingDate - Date.now());
+    const pad = (n) => String(n).padStart(2,'0');
+    dEl.textContent = pad(Math.floor(diff/86400000));
+    hEl.textContent = pad(Math.floor((diff%86400000)/3600000));
+    mEl.textContent = pad(Math.floor((diff%3600000)/60000));
+    sEl.textContent = pad(Math.floor((diff%60000)/1000));
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ---------------- Music button ---------------- */
+  musicFab.classList.add('needs-tap');
+  musicFab.addEventListener('click', () => {
+    if (music.paused) music.play().catch(() => {});
+    else music.pause();
+  });
+
+});
