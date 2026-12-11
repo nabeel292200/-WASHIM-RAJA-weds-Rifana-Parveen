@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   openBtn.addEventListener('click', startExperience);
   // hold on the finished card so guests can read it
-  video.addEventListener('ended', () => setTimeout(finishOpening, 2000));
+  video.addEventListener('ended', () => setTimeout(finishOpening, 800));
   video.addEventListener('error', () => { if (started) finishOpening(); });
   skipBtn.addEventListener('click', finishOpening);
 

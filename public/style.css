@@ -167,16 +167,16 @@ h1,h2,h3{font-weight:400;}
 
 /* ---------- 1. Names ---------- */
 #hero{--bg:url('assets/hero-bg.webp');}
-.hero-inner{margin-top:1.5rem;}
+.hero-inner{margin-top:1.5rem;margin-left:-1.2rem;margin-right:-1.2rem;width:auto;}
 .hero-inner .arabic{font-size:1.5rem;color:var(--wine);margin-bottom:.7rem;}
 .hero-inner h1{margin:.6rem 0 .9rem;}
 .hero-inner .initial{display:block;font-family:var(--font-display);font-weight:700;font-size:.82rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
 .hero-inner .name{
   display:block;
   font-family:var(--font-script);
-  font-size:clamp(2.5rem,12.2vw,3.7rem);
-  line-height:1.2;
-  padding:0 .35rem;
+  font-size:clamp(1.45rem,8.2vw,2.15rem);
+  line-height:1.3;
+  padding:0 .2rem;
   white-space:nowrap;
 }
 .hero-inner .amp{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.2rem 0 .7rem;font-family:var(--font-script);font-size:2.4rem;color:var(--gold);}
@@ -202,9 +202,10 @@ h1,h2,h3{font-weight:400;}
 #family{--bg:url('assets/family-bg.webp');}
 .verse{font-style:italic;font-size:1.08rem;line-height:1.35;color:var(--wine);max-width:15.5rem;margin:0 auto;}
 .verse-source{font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:.3rem;}
+#family{align-items:flex-start;padding-top:10.5rem;padding-bottom:6rem;}
 #family .section-title{font-size:2.8rem;}
 .section-sub{font-size:1.14rem;line-height:1.35;margin:0 auto .9rem;max-width:18rem;}
-.families{display:grid;gap:.7rem;max-width:18rem;margin:0 auto;}
+.families{display:grid;gap:.7rem;max-width:18rem;margin:1.6rem auto 0;}
 .family-card{
   padding:.7rem .8rem;
   background:linear-gradient(150deg,#8d1734,var(--wine-deep));
@@ -229,13 +230,13 @@ h1,h2,h3{font-weight:400;}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.2rem;}
 .calendar-grid span{height:1.85rem;display:flex;align-items:center;justify-content:center;font-size:1.05rem;position:relative;}
 .calendar-grid .dow{font-family:var(--font-display);font-size:.68rem;color:var(--gold);}
-.calendar-grid .wedding{color:#fff;font-weight:700;z-index:0;}
+.calendar-grid .wedding{color:var(--wine);font-weight:700;z-index:0;}
 .calendar-grid .wedding::before{
-  content:'♥';position:absolute;z-index:-1;
-  font-size:3rem;line-height:1;color:var(--wine);
-  animation:heartbeat 1.3s ease-in-out infinite;
+  content:'♡';position:absolute;z-index:-1;
+  font-size:3.1rem;line-height:1;color:var(--gold-bright);
+  text-shadow:0 0 0 var(--gold-bright),0 0 1px var(--gold-bright);
+  transform:translateY(1px);
 }
-@keyframes heartbeat{0%,100%{transform:scale(.95);}15%{transform:scale(1.2);}30%{transform:scale(1);}45%{transform:scale(1.14);}}
 .when{margin-top:1.1rem;}
 .when .day-name{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:.12em;color:var(--wine);text-transform:uppercase;}
 .when .time{font-size:1.4rem;font-weight:700;margin-top:.2rem;}
@@ -284,11 +285,12 @@ h1,h2,h3{font-weight:400;}
 
 /* ---------- 6. Dua & thank you ---------- */
 #thankyou{--bg:url('assets/thankyou-bg.webp');}
+#thankyou{align-items:flex-start;padding-top:8.5rem;padding-bottom:6rem;}
 .thankyou-inner .arabic{font-size:1.4rem;line-height:1.9;color:var(--wine);max-width:15rem;margin:0 auto;text-wrap:balance;}
 .thankyou-inner .dua{font-style:italic;font-size:1.15rem;line-height:1.35;max-width:16rem;margin:.5rem auto 0;}
 .thankyou-inner h2{font-family:var(--font-script);font-size:4.4rem;line-height:1.25;}
 .thankyou-inner .thanks-text{font-size:1.18rem;line-height:1.4;max-width:16rem;margin:0 auto;}
-.thankyou-inner p.eyebrow{font-size:.66rem;line-height:1.8;letter-spacing:.14em;max-width:14rem;margin:1rem auto;text-wrap:balance;}
+.thankyou-inner p.eyebrow{font-size:.66rem;line-height:1.8;letter-spacing:.14em;max-width:16rem;margin:1rem auto;}
 
 .credit{
   background:var(--wine-night);padding:16px 0 28px;text-align:center;
@@ -318,3 +320,4 @@ h1,h2,h3{font-weight:400;}
 @media (prefers-reduced-motion:reduce){
   *,*::before{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
 }
+

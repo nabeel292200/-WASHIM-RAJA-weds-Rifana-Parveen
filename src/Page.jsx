@@ -43,11 +43,9 @@ export default function Page() {
           <div className="arabic reveal" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
           <p className="eyebrow reveal">The Nikkah of</p>
           <h1>
-            <span className="initial reveal">M. Ahamed</span>
-            <span className="name foil write">Washim Raja</span>
+            <span className="name foil write">M.Ahamed Washim Raja</span>
             <span className="amp reveal">&amp;</span>
-            <span className="initial reveal">A.</span>
-            <span className="name foil write">Rifana Parveen</span>
+            <span className="name foil write">A.Rifana Parveen</span>
           </h1>
           <div className="date-pill reveal">Sunday · 24 January 2027</div>
         </div>
@@ -60,7 +58,7 @@ export default function Page() {
           <p className="verse-source reveal">Surah Ar-Rum 30:21</p>
           <Divider />
           <h2 className="section-title foil reveal">With Joyful Hearts</h2>
-          <p className="section-sub reveal">With the blessings of Almighty Allah, we invite you and your family to grace the Nikkah of our beloved son</p>
+          <p className="section-sub reveal">With the blessings of Almighty Allah, we invite you and your family to grace the Nikkah of our beloved children’s</p>
           <div className="families stagger-group">
             <div className="family-card">
               <div className="eyebrow">Groom’s Parents</div>
@@ -130,11 +128,11 @@ export default function Page() {
       <section id="thankyou" className="bg-section">
         <div className="content thankyou-inner">
           <div className="arabic reveal" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
-          <p className="dua reveal">May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p>
+          <p className="dua reveal">May Allah bless us both, shower His blessings upon us, and unite us in goodness.</p>
           <Divider />
           <h2 className="foil reveal">Thank You</h2>
           <p className="thanks-text reveal">Your presence and prayers will be the greatest blessing on our special day.</p>
-          <p className="eyebrow reveal">With best compliments from the groom’s family</p>
+          <p className="eyebrow compliments reveal">With best compliments from<br />groom &amp; bride family</p>
           <a className="map-btn reveal" href={WHATSAPP_SHARE} target="_blank" rel="noopener">Share on WhatsApp</a>
         </div>
       </section>
