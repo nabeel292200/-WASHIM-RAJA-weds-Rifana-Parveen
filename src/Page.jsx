@@ -43,9 +43,9 @@ export default function Page() {
           <div className="arabic reveal" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
           <p className="eyebrow reveal">The Nikkah of</p>
           <h1>
-            <span className="name foil write">M.Ahamed Washim Raja</span>
+            <span className="name foil write"><b className="cap">M</b>.<b className="cap">A</b>hamed <b className="cap">W</b>ashim <b className="cap">R</b>aja</span>
             <span className="amp reveal">&amp;</span>
-            <span className="name foil write">A.Rifana Parveen</span>
+            <span className="name foil write"><b className="cap">A</b>.<b className="cap">R</b>ifana <b className="cap">P</b>arveen</span>
           </h1>
           <div className="date-pill reveal">Sunday · 24 January 2027</div>
         </div>
@@ -81,9 +81,21 @@ export default function Page() {
             <p className="calendar-month">January 2027</p>
             <div className="calendar-grid">
               {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <span key={'w' + i} className="dow">{d}</span>)}
-              {MONTH_DAYS.map((d, i) => <span key={i} className={d === 24 ? 'wedding' : undefined}>{d}</span>)}
+              {MONTH_DAYS.map((d, i) => d === 24
+                ? (
+                  <span key={i} className="wedding" id="date-scratch" role="button" tabIndex={0} aria-label="Scratch to reveal the wedding date: 24">
+                    <i className="glow" aria-hidden="true"></i>
+                    <i className="ring" aria-hidden="true"></i>
+                    <i className="ring r2" aria-hidden="true"></i>
+                    <b className="day-num">24</b>
+                    <em className="burst" aria-hidden="true">{Array.from({ length: 12 }, (_, k) => <s key={k} style={{ '--a': k * 30 + 'deg' }}></s>)}</em>
+                    <canvas className="scratch" width="44" height="44" aria-hidden="true"></canvas>
+                  </span>
+                )
+                : <span key={i}>{d}</span>)}
             </div>
           </div>
+          <p className="scratch-hint reveal" id="scratch-hint"><span className="hand" aria-hidden="true">☝</span> Scratch to reveal the date</p>
           <div className="when reveal">
             <p className="day-name">Sunday, 24th January</p>
             <p className="time">11:00 AM — 12:00 PM</p>

@@ -16,6 +16,7 @@
   --font-display:'Cinzel', Georgia, serif;
   --font-body:'Cormorant Garamond', Georgia, serif;
   --font-arabic:'Amiri', serif;
+  --font-time:'Marcellus', 'Cinzel', Georgia, serif;
 
   --ease:cubic-bezier(.22,1,.36,1);
   --page:500px; /* width of the invitation on large screens */
@@ -174,11 +175,12 @@ h1,h2,h3{font-weight:400;}
 .hero-inner .name{
   display:block;
   font-family:var(--font-script);
-  font-size:clamp(1.45rem,8.2vw,2.15rem);
+  font-size:clamp(1.25rem,6.9vw,1.85rem);
   line-height:1.3;
   padding:0 .2rem;
   white-space:nowrap;
 }
+.hero-inner .name .cap{font-family:var(--font-display);font-weight:700;font-size:.8em;line-height:1;letter-spacing:0;margin-right:-.07em;}
 .hero-inner .amp{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.2rem 0 .7rem;font-family:var(--font-script);font-size:2.4rem;color:var(--gold);}
 .hero-inner .amp::before,.hero-inner .amp::after{content:'';width:46px;height:1.5px;background:var(--gold-bright);}
 .date-pill{
@@ -227,19 +229,61 @@ h1,h2,h3{font-weight:400;}
   box-shadow:0 18px 36px rgba(74,9,22,.18);
 }
 .calendar-month{font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);padding-bottom:.5rem;border-bottom:1px solid var(--gold-bright);margin-bottom:.5rem;}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.2rem;}
+.calendar-grid{-webkit-user-select:none;user-select:none;display:grid;grid-template-columns:repeat(7,1fr);row-gap:.2rem;}
 .calendar-grid span{height:1.85rem;display:flex;align-items:center;justify-content:center;font-size:1.05rem;position:relative;}
 .calendar-grid .dow{font-family:var(--font-display);font-size:.68rem;color:var(--gold);}
-.calendar-grid .wedding{color:var(--wine);font-weight:700;z-index:0;}
-.calendar-grid .wedding::before{
-  content:'♡';position:absolute;z-index:-1;
-  font-size:3.1rem;line-height:1;color:var(--gold-bright);
-  text-shadow:0 0 0 var(--gold-bright),0 0 1px var(--gold-bright);
-  transform:translateY(1px);
+.calendar-grid .wedding{z-index:3;color:var(--wine);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;}
+.wedding .day-num{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;font-weight:700;color:var(--wine);transition:color .4s .2s;}
+.wedding .glow,.wedding .ring{position:absolute;left:50%;top:50%;width:2.5rem;height:2.5rem;margin:-1.25rem 0 0 -1.25rem;border-radius:50%;pointer-events:none;opacity:0;}
+.wedding .glow{background:radial-gradient(circle,rgba(240,200,110,.85),rgba(240,200,110,0) 70%);}
+.wedding .ring{border:1.5px solid var(--gold-bright);}
+.wedding .burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4;}
+.wedding .burst s{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff6d0,#d9a93f);opacity:0;}
+.wedding .burst s:nth-child(3n){width:4px;height:4px;left:-2px;top:-2px;}
+.wedding .burst s:nth-child(3n+1){background:radial-gradient(circle,#ffe9ef,#c2314f);}
+/* the golden foil to scratch away */
+.wedding .scratch{
+  position:absolute;left:50%;top:50%;z-index:5;width:40px;height:40px;margin:-20px 0 0 -20px;
+  border-radius:50%;touch-action:none;cursor:grab;
+  box-shadow:0 0 0 1.5px #fff0c0,0 0 0 3px var(--gold-bright),0 4px 12px rgba(74,9,22,.35);
+  animation:foilPulse 2s ease-in-out infinite;
+  transition:opacity .7s,transform .7s var(--ease);
+}
+@keyframes foilPulse{
+  0%,100%{box-shadow:0 0 0 1.5px #fff0c0,0 0 0 3px var(--gold-bright),0 0 0 3px rgba(207,163,73,.8),0 4px 12px rgba(74,9,22,.35);}
+  50%{box-shadow:0 0 0 1.5px #fff0c0,0 0 0 3px var(--gold-bright),0 0 0 11px rgba(207,163,73,0),0 4px 12px rgba(74,9,22,.35);}
+}
+.scratch-hint{
+  margin:.8rem auto 0;font-family:var(--font-display);font-weight:700;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  color:var(--wine);background:rgba(255,248,238,.9);border:1px solid var(--gold-bright);border-radius:30px;padding:.4rem .9rem;width:max-content;max-width:100%;
+  transition:opacity .6s,transform .6s var(--ease);
+}
+.scratch-hint .hand{display:inline-block;font-size:1rem;vertical-align:-.1em;animation:nudge 1.3s ease-in-out infinite;}
+@keyframes nudge{0%,100%{transform:translate(0,0) rotate(-20deg);}50%{transform:translate(-4px,-5px) rotate(-20deg);}}
+/* revealed: the date becomes a glowing gold medallion */
+.calendar.revealed .wedding .scratch{opacity:0;transform:scale(1.5);pointer-events:none;animation:none;}
+.calendar.revealed .scratch-hint{opacity:0;transform:translateY(-6px);pointer-events:none;}
+.calendar.revealed .wedding .day-num{
+  color:var(--wine-deep);
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#e1b252 55%,#b98a2a);
+  box-shadow:0 0 0 1.5px #fff0c0,0 0 14px rgba(224,178,80,.9);
+  animation:medalPop .9s var(--ease) both, medalGlow 2.6s 1s ease-in-out infinite;
+}
+.calendar.revealed .wedding .glow{animation:glowBreath 2.6s ease-in-out infinite;}
+.calendar.revealed .wedding .ring{animation:ringOut 2.6s ease-out infinite;}
+.calendar.revealed .wedding .ring.r2{animation-delay:1.3s;}
+.calendar.revealed .wedding .burst s{animation:burst 1.2s ease-out forwards;}
+@keyframes medalPop{0%{transform:scale(.2) rotate(-90deg);}60%{transform:scale(1.3) rotate(8deg);}100%{transform:scale(1) rotate(0);}}
+@keyframes medalGlow{0%,100%{box-shadow:0 0 0 1.5px #fff0c0,0 0 12px rgba(224,178,80,.8);}50%{box-shadow:0 0 0 1.5px #fff0c0,0 0 22px rgba(224,178,80,1);}}
+@keyframes glowBreath{0%,100%{opacity:.5;transform:scale(1.1);}50%{opacity:1;transform:scale(1.7);}}
+@keyframes ringOut{0%{opacity:.9;transform:scale(.9);}100%{opacity:0;transform:scale(2.3);}}
+@keyframes burst{
+  0%{opacity:1;transform:rotate(var(--a)) translateX(10px) scale(1);}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(46px) scale(.3);}
 }
 .when{margin-top:1.1rem;}
 .when .day-name{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:.12em;color:var(--wine);text-transform:uppercase;}
-.when .time{font-size:1.4rem;font-weight:700;margin-top:.2rem;}
+.when .time{font-family:var(--font-time);font-weight:400;font-size:1.22rem;letter-spacing:.05em;white-space:nowrap;color:var(--wine);margin-top:.35rem;text-shadow:0 1px 0 rgba(255,240,200,.6);}
 
 /* ---------- 4. Countdown (night sky) ---------- */
 #countdown{--bg:url('assets/countdown-bg.webp');padding-top:11rem;padding-bottom:4rem;}
