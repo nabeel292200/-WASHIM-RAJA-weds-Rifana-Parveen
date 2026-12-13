@@ -141,37 +141,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------------- Scratch card: reveal the wedding date ---------------- */
   (function scratchCard(){
-    const cell = document.getElementById('date-scratch');
-    const cv = cell && cell.querySelector('canvas.scratch');
-    const cal = cell && cell.closest('.calendar');
+    const wrap = document.getElementById('date-scratch');
+    const cv = wrap && wrap.querySelector('canvas.scratch');
+    const cal = wrap && wrap.closest('.calendar');
     if (!cv || !cal) return;
     const ctx = cv.getContext('2d', { willReadFrequently:true });
-    const dpr = Math.min(window.devicePixelRatio || 1, 3), SIZE = 44;
-    cv.width = cv.height = SIZE*dpr;
-    ctx.scale(dpr, dpr);
+    let W = 0, H = 0, started = false, drawing = false, last = null, done = false, lastCheck = 0;
 
-    // golden foil with glitter
-    const g = ctx.createLinearGradient(0, 0, SIZE, SIZE);
-    g.addColorStop(0, '#b8862a'); g.addColorStop(.28, '#f7dc8f'); g.addColorStop(.5, '#d6a43f'); g.addColorStop(.75, '#fbe8a8'); g.addColorStop(1, '#a87620');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, SIZE, SIZE);
-    for (let i=0;i<70;i++){
-      ctx.fillStyle = Math.random() < .5 ? 'rgba(255,248,215,.75)' : 'rgba(120,80,15,.35)';
-      ctx.fillRect(Math.random()*SIZE, Math.random()*SIZE, 1.2, 1.2);
+    function paintFoil(){
+      W = cv.offsetWidth; H = cv.offsetHeight; if (!W || !H) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      cv.width = W*dpr; cv.height = H*dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#b8862a'); g.addColorStop(.28, '#f7dc8f'); g.addColorStop(.5, '#d6a43f'); g.addColorStop(.75, '#fbe8a8'); g.addColorStop(1, '#a87620');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      for (let i=0;i<W*H/25;i++){
+        ctx.fillStyle = Math.random() < .5 ? 'rgba(255,248,215,.75)' : 'rgba(120,80,15,.35)';
+        ctx.fillRect(Math.random()*W, Math.random()*H, 1.3, 1.3);
+      }
+      ctx.fillStyle = 'rgba(122,18,40,.85)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '700 15px Cinzel, serif'; ctx.fillText('SCRATCH TO REVEAL', W/2, H/2 - 14);
+      ctx.fillText('THE DATE', W/2, H/2 + 8);
+      ctx.font = '700 22px serif'; ctx.fillText('\u2726', W/2, H/2 + 36);
     }
-    ctx.fillStyle = 'rgba(122,18,40,.85)'; ctx.font = '700 18px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('✦', SIZE/2, SIZE/2 + 1);
+    paintFoil();
+    window.addEventListener('load', () => { if (!started && !done) paintFoil(); });
+    window.addEventListener('resize', () => { if (!started && !done) paintFoil(); });
 
-    let drawing = false, last = null, done = false, lastCheck = 0;
-    const pos = (e) => { const r = cv.getBoundingClientRect(); return { x:(e.clientX - r.left) * SIZE / r.width, y:(e.clientY - r.top) * SIZE / r.height }; };
+    const pos = (e) => { const r = cv.getBoundingClientRect(); return { x:(e.clientX - r.left) * W / r.width, y:(e.clientY - r.top) * H / r.height }; };
     function scratchTo(p){
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 13;
+      ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 26;
       ctx.beginPath(); ctx.moveTo((last||p).x, (last||p).y); ctx.lineTo(p.x, p.y); ctx.stroke();
       last = p;
     }
     function cleared(){
       const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let n = 0, t = 0;
-      for (let i=3;i<d.length;i+=16){ t++; if (d[i] < 128) n++; }
+      for (let i=3;i<d.length;i+=64){ t++; if (d[i] < 128) n++; }
       return n / t;
     }
     function reveal(){
@@ -179,20 +187,17 @@ document.addEventListener('DOMContentLoaded', () => {
       cal.classList.add('revealed');
       const hint = document.getElementById('scratch-hint');
       if (hint) gsap.to(hint, { opacity:0, y:-8, duration:.5, onComplete: () => { hint.style.display = 'none'; } });
-      cell.setAttribute('aria-label', 'Wedding date: 24 January');
       if (navigator.vibrate) navigator.vibrate(40);
     }
-    cv.addEventListener('pointerdown', (e) => { if (done) return; drawing = true; last = null; cv.setPointerCapture(e.pointerId); scratchTo(pos(e)); e.preventDefault(); });
+    cv.addEventListener('pointerdown', (e) => { if (done) return; started = drawing = true; last = null; cv.setPointerCapture(e.pointerId); scratchTo(pos(e)); e.preventDefault(); });
     cv.addEventListener('pointermove', (e) => {
       if (!drawing || done) return;
       scratchTo(pos(e));
       const now = performance.now();
-      if (now - lastCheck > 90){ lastCheck = now; if (cleared() > .42) reveal(); }
+      if (now - lastCheck > 90){ lastCheck = now; if (cleared() > .5) reveal(); }
     });
-    const stop = () => { if (!drawing) return; drawing = false; last = null; if (!done && cleared() > .42) reveal(); };
+    const stop = () => { if (!drawing) return; drawing = false; last = null; if (!done && cleared() > .5) reveal(); };
     cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
-    // keyboard / screen-reader users can reveal it with Enter or Space
-    cell.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); reveal(); } });
   })();
 
   /* ---------------- Music button ---------------- */
