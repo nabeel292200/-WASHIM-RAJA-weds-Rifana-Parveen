@@ -43,7 +43,7 @@ export default function Page() {
           <div className="arabic reveal" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
           <p className="eyebrow reveal">The Nikkah of</p>
           <h1>
-            <span className="name foil write"><b className="cap">M</b>.<b className="cap">A</b>hamed Washim Raja</span>
+            <span className="name foil write"><b className="cap">M</b>.Ahamed Washim Raja</span>
             <span className="amp reveal">&amp;</span>
             <span className="name foil write"><b className="cap">A</b>.Rifana Parveen</span>
           </h1>
